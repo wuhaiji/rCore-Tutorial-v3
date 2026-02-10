@@ -1,0 +1,4 @@
+var searchIndex = new Map(JSON.parse('[["os",{"t":"HCHCHHHH","n":["clear_bss","lang_items","rust_main","sbi","panic","check_legacy_error","console_putchar","shutdown"],"q":[[0,"os"],[4,"os::lang_items"],[5,"os::sbi"],[8,"core::panic::panic_info"]],"i":"````````","f":"{{}b}`{{}d}`{{{h{f}}}d}{{j{h{l}}}b}{jb}{nd}","D":"`","p":[[1,"unit"],[1,"never"],[5,"PanicInfo",8],[1,"reference",null,null,1],[1,"usize"],[1,"str"],[1,"bool"]],"r":[],"b":[],"c":"OjAAAAAAAAA=","e":"OzAAAAEAAAgAAQAAAAgA","P":[]}]]'));
+if (typeof exports !== 'undefined') exports.searchIndex = searchIndex;
+else if (window.initSearch) window.initSearch(searchIndex);
+//{"start":39,"fragment_lengths":[458]}
