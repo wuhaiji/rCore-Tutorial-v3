@@ -1,24 +1,26 @@
-#![allow(unused)]
+#[inline]
+fn check_legacy_error(error: usize, op: &str) {
+    if error != 0 {
+        panic!("SBI legacy {} failed, error code = {}", op, error);
+    }
+}
 
-/// use sbi call to putchar in console (qemu uart handler)
 pub fn console_putchar(c: usize) {
     #[allow(deprecated)]
-    sbi_rt::legacy::console_putchar(c);
+    let error = sbi_rt::legacy::console_putchar(c);
+    check_legacy_error(error, "console_putchar");
 }
 
-/// use sbi call to getchar from console (qemu uart handler)
-pub fn console_getchar() -> usize {
-    #[allow(deprecated)]
-    sbi_rt::legacy::console_getchar()
-}
-
-/// use sbi call to shutdown the kernel
 pub fn shutdown(failure: bool) -> ! {
-    use sbi_rt::{NoReason, Shutdown, SystemFailure, system_reset};
-    if !failure {
-        system_reset(Shutdown, NoReason);
+    use sbi_rt::{system_reset, NoReason, Shutdown, SystemFailure};
+    let ret = if failure {
+        system_reset(Shutdown, SystemFailure)
     } else {
-        system_reset(Shutdown, SystemFailure);
-    }
-    unreachable!()
+        system_reset(Shutdown, NoReason)
+    };
+    panic!(
+        "SBI system_reset returned unexpectedly: error={}, value={}",
+        ret.error,
+        ret.value
+    );
 }
